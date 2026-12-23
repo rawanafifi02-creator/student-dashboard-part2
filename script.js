@@ -83,7 +83,19 @@ document.addEventListener("DOMContentLoaded", () => {
     let clockTimer = null;
 
     function updateClock() {
-        clock.textContent = new Date().toLocaleTimeString();
+        const now = new Date();
+    
+        clock.textContent = now.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+    
+        clock.setAttribute(
+            "aria-label",
+            `Current time: ${clock.textContent}`
+        );
     }
 
     function startClock() {
