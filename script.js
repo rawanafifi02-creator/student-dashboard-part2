@@ -45,6 +45,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const topbar = document.querySelector(".topbar");
     const pageHeader = document.querySelector(".page-header");
     const dashboardGrid = document.querySelector(".dashboard-grid");
+    const profileName = document.querySelector(".user-name");
+    const profileAvatar = document.querySelector(".avatar");
 
     if (!appContainer || !mainContent) {
         return;
@@ -215,8 +217,31 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateGreeting() {
         if (savedName.trim()) {
             nameMessage.textContent = `Welcome back, ${savedName}!`;
+    
+            if (profileName) {
+                profileName.textContent = savedName;
+            }
+    
+            if (profileAvatar) {
+                profileAvatar.textContent = savedName
+                    .split(" ")
+                    .filter(Boolean)
+                    .map(word => word[0])
+                    .join("")
+                    .substring(0, 2)
+                    .toUpperCase();
+            }
+    
         } else {
             nameMessage.textContent = "Welcome, student!";
+    
+            if (profileName) {
+                profileName.textContent = "Student";
+            }
+    
+            if (profileAvatar) {
+                profileAvatar.textContent = "ST";
+            }
         }
     }
 
