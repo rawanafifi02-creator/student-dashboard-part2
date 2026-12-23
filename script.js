@@ -391,9 +391,23 @@ if (
 }
 
 const filterNames = ["all", "pending", "done"];
+const resetFilterButton = createElement(
+    "button",
+    "dashboard-secondary-button",
+    "Reset Filter"
+);
+
+resetFilterButton.type = "button";
+
+resetFilterButton.addEventListener("click", () => {
+    currentFilter = "all";
+    updateURLFilter("all");
+    renderTasks();
+});
 
     function renderFilters() {
         filtersContainer.replaceChildren();
+        filtersContainer.appendChild(resetFilterButton);
 
         filterNames.forEach((filter) => {
             const button = createElement(
