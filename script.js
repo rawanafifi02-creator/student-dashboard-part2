@@ -294,6 +294,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const tasksSection = createElement("section", "dashboard-extra-card");
     const tasksTitle = createElement("h3", "", "My Tasks");
+    const taskSummary = createElement("p", "dashboard-empty");
+
+const clearCompletedButton = createElement(
+    "button",
+    "dashboard-action-button",
+    "Clear Completed"
+);
+
+clearCompletedButton.type = "button";
 
     const taskForm = createElement("form", "dashboard-task-form");
     taskForm.id = "task-form";
@@ -332,8 +341,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tasksSection.append(
         tasksTitle,
+        taskSummary,
         taskForm,
         filtersContainer,
+        clearCompletedButton,
         taskList,
         taskEmpty
     );
@@ -409,6 +420,12 @@ const filterNames = ["all", "pending", "done"];
 
     function renderTasks() {
         taskList.replaceChildren();
+        const completedCount = tasks.filter(task => task.done).length;
+
+taskSummary.textContent =
+    `${tasks.length} tasks | ${completedCount} completed | ${tasks.length - completedCount} pending`;
+
+clearCompletedButton.hidden = completedCount === 0;
 
         const filteredTasks = tasks.filter((task) => {
             if (currentFilter === "pending") {
@@ -492,6 +509,13 @@ const filterNames = ["all", "pending", "done"];
         renderFilters();
     }
 
+    clearCompletedButton.addEventListener("click", () => {
+        tasks = tasks.filter(task => !task.done);
+    
+        saveJSON(TASKS_KEY, tasks);
+        renderTasks();
+    });
+         
     taskForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
