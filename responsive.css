@@ -1,0 +1,101 @@
+
+/* =====================================
+   Responsive Design
+   ===================================== */
+
+@media (max-width: 1024px) {
+    .dashboard-grid,
+    .markets-main-grid,
+    .wallet-middle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-column,
+    .market-stats-grid,
+    .wallet-top-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container,
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .auth-banner {
+        display: none;
+    }
+
+    .top-charts-row,
+    .crypto-row,
+    .bottom-stats-row,
+    .stats-column,
+    .form-grid,
+    .market-stats-grid,
+    .wallet-top-grid,
+    .staking-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .topbar-actions {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-clock {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .search-box {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .user-profile {
+        width: 100%;
+    }
+
+    .dashboard-task-form {
+        flex-direction: column;
+    }
+
+    .dashboard-task-form button {
+        width: 100%;
+    }
+
+    .dashboard-task-row {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-extra-card {
+        padding: 16px;
+    }
+}
