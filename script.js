@@ -83,7 +83,19 @@ document.addEventListener("DOMContentLoaded", () => {
     let clockTimer = null;
 
     function updateClock() {
-        clock.textContent = new Date().toLocaleTimeString();
+        const now = new Date();
+    
+        clock.textContent = now.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+    
+        clock.setAttribute(
+            "aria-label",
+            `Current time: ${clock.textContent}`
+        );
     }
 
     function startClock() {
@@ -391,9 +403,23 @@ if (
 }
 
 const filterNames = ["all", "pending", "done"];
+const resetFilterButton = createElement(
+    "button",
+    "dashboard-secondary-button",
+    "Reset Filter"
+);
+
+resetFilterButton.type = "button";
+
+resetFilterButton.addEventListener("click", () => {
+    currentFilter = "all";
+    updateURLFilter("all");
+    renderTasks();
+});
 
     function renderFilters() {
         filtersContainer.replaceChildren();
+        filtersContainer.appendChild(resetFilterButton);
 
         filterNames.forEach((filter) => {
             const button = createElement(
