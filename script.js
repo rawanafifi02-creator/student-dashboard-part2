@@ -334,6 +334,8 @@ clearCompletedButton.type = "button";
     addTaskButton.type = "submit";
 
     taskForm.append(taskInput, addTaskButton);
+    const taskMessage = createElement("p", "dashboard-empty");
+taskMessage.setAttribute("aria-live", "polite");
 
     const filtersContainer = createElement(
         "div",
@@ -355,6 +357,7 @@ clearCompletedButton.type = "button";
         tasksTitle,
         taskSummary,
         taskForm,
+        taskMessage,
         filtersContainer,
         clearCompletedButton,
         taskList,
@@ -548,8 +551,20 @@ clearCompletedButton.hidden = completedCount === 0;
         const taskText = taskInput.value.trim();
 
         if (taskText === "") {
+            taskMessage.textContent = "Please enter a task.";
             return;
         }
+        
+        const alreadyExists = tasks.some(
+            task => task.text.trim().toLowerCase() === taskText.toLowerCase()
+        );
+        
+        if (alreadyExists) {
+            taskMessage.textContent = "This task already exists.";
+            return;
+        }
+        
+        taskMessage.textContent = "";
 
         let newTaskId = Date.now();
 
